@@ -49,6 +49,15 @@ const config: Config = {
           '900': '#324b1c',
           '950': '#18290a',
         },
+        // Logo colours (icon-dark.png): green = human wisdom, blue = AI precision.
+        // Used by the dark hero sections. TODO: migrate primary/secondary site-wide to these.
+        brand: {
+          blue: '#0088D1',
+          green: '#A5DB74',
+          'blue-hi': '#3CBAFF',
+          'green-hi': '#C9F59F',
+          navy: '#040B1C',
+        },
         // Per-product theme, set via CSS variables by productThemeStyle()
         product: {
           DEFAULT: 'rgb(var(--product-brand) / <alpha-value>)',

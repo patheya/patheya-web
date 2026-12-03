@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { Mail, Linkedin, MapPin, Clock } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { HeroBackground } from '@/components/ui/HeroBackground'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
@@ -69,61 +70,15 @@ export default function ContactPage() {
     <>
       <BreadcrumbSchema items={breadcrumbs} />
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-400 via-sky-500 to-purple-400 dark:from-slate-800 dark:via-slate-900 dark:to-slate-950 py-20 transition-colors duration-300">
-        {/* Animated Background Orbs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          {/* Orb 1 - Top Left */}
-          <motion.div
-            className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-gradient-to-br from-primary-400/30 to-secondary-400/20 dark:from-blue-500/20 dark:to-purple-500/10 blur-3xl"
-            animate={{
-              y: [0, 30, 0],
-              x: [0, 20, 0],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-
-          {/* Orb 2 - Bottom Right */}
-          <motion.div
-            className="absolute -bottom-20 -right-20 w-96 h-96 rounded-full bg-gradient-to-br from-secondary-400/30 to-primary-400/20 dark:from-purple-500/20 dark:to-blue-500/10 blur-3xl"
-            animate={{
-              y: [0, -30, 0],
-              x: [0, -20, 0],
-              scale: [1, 1.15, 1],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1
-            }}
-          />
-
-          {/* Orb 3 - Center */}
-          <motion.div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-primary-300/20 to-secondary-300/20 dark:from-blue-400/10 dark:to-purple-400/10 blur-3xl"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{
-              duration: 12,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden bg-brand-navy py-20">
+        <HeroBackground />
 
         <Container>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative max-w-4xl mx-auto bg-white/10 dark:bg-slate-900/40 backdrop-blur-md border border-white/20 dark:border-slate-400/20 rounded-3xl shadow-2xl shadow-black/10 dark:shadow-black/40 p-8 sm:p-12 md:p-16"
+            className="relative max-w-4xl mx-auto bg-slate-950/45 backdrop-blur-md border border-white/15 rounded-3xl shadow-2xl shadow-black/40 p-8 sm:p-12 md:p-16"
           >
             <div className="text-center">
               <motion.h1
@@ -138,7 +93,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="mt-6 text-lg leading-8 text-white/90 dark:text-slate-300"
+                className="mt-6 text-lg leading-8 text-slate-200"
               >
                 Have a project in mind? Let&apos;s discuss how we can help bring your vision to life.
                 Reach out to us through any of the channels below.
