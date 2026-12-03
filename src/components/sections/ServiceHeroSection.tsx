@@ -2,43 +2,14 @@
 
 import { motion } from 'framer-motion'
 import { Container } from '@/components/ui/Container'
-import { MatrixRain } from '@/components/effects/MatrixRain'
+import { HeroBackground } from '@/components/ui/HeroBackground'
 import { CodeScrollPanel } from '@/components/effects/CodeScrollPanel'
 
 export function ServiceHeroSection() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-5 sm:py-32">
-      {/* Animated gradient mesh background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-950 via-slate-900 to-purple-950">
-        {/* CSS animated gradient overlay */}
-        <div className="absolute inset-0 opacity-30">
-          <div
-            className="absolute inset-0 animate-gradient-shift"
-            style={{
-              background: `
-                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 50%, rgba(168, 85, 247, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 50% 80%, rgba(96, 165, 250, 0.2) 0%, transparent 50%)
-              `,
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Matrix rain effect */}
-      <MatrixRain className="pointer-events-none" />
-
-      {/* Subtle grid pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(96, 165, 250, 0.3) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(96, 165, 250, 0.3) 1px, transparent 1px)
-          `,
-          backgroundSize: '50px 50px',
-        }}
-      />
+    <section className="relative overflow-hidden bg-brand-navy py-5 sm:py-32">
+      {/* Pipeline-flow background loop (desktop) / still (mobile, reduced motion) */}
+      <HeroBackground poster="/images/hero/services.jpg" loop="services" />
 
       <Container>
         <div className="relative z-10">
@@ -60,9 +31,9 @@ export function ServiceHeroSection() {
             className="relative max-w-4xl mx-auto"
           >
             {/* Glassmorphic card */}
-            <div className="relative bg-white/5 dark:bg-slate-900/30 backdrop-blur-xl border border-white/10 dark:border-primary-500/20 rounded-3xl shadow-2xl shadow-black/20 p-8 sm:p-12 md:p-16">
+            <div className="relative bg-slate-950/45 backdrop-blur-xl border border-white/15 rounded-3xl shadow-2xl shadow-black/20 p-8 sm:p-12 md:p-16">
               {/* Gradient border glow effect */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary-500/20 via-transparent to-purple-500/20 -z-10 blur-xl" />
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-green/20 via-transparent to-brand-blue/25 -z-10 blur-xl" />
 
               <div className="text-center relative">
                 <motion.div
@@ -71,9 +42,9 @@ export function ServiceHeroSection() {
                   transition={{ duration: 0.6, delay: 0.4 }}
                   className="inline-block mb-4"
                 >
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-primary-500/10 text-primary-300 border border-primary-500/20">
-                    <span className="w-2 h-2 rounded-full bg-primary-400 mr-2 animate-pulse" />
-                    Technology Solutions
+                  <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-brand-green/10 text-brand-green-hi border border-brand-green/30">
+                    <span className="w-2 h-2 rounded-full bg-brand-green-hi mr-2 animate-pulse" />
+                    Build at the speed of innovation
                   </span>
                 </motion.div>
 
@@ -84,7 +55,7 @@ export function ServiceHeroSection() {
                   className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
                 >
                   Our{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-purple-400">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue-hi to-brand-green-hi">
                     Services
                   </span>
                 </motion.h1>

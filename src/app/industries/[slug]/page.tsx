@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
+import { HeroBackground } from '@/components/ui/HeroBackground'
 import { Reveal } from '@/components/ui/Reveal'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
 import { industries, getIndustryBySlug, getIndustryIcon } from '@/lib/data/industries'
@@ -53,24 +54,27 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
     <>
       <BreadcrumbSchema items={breadcrumbs} />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 to-sky-100 py-20 dark:from-slate-950 dark:to-slate-900">
-        <Container maxWidth="5xl">
+      <section className="relative overflow-hidden bg-brand-navy py-20 sm:py-28">
+        <HeroBackground poster={`/images/hero/industries/${industry.slug}.jpg`} className="[&_img]:object-right" />
+        {/* scrim: keeps the left-aligned copy readable where the chart slides under it on narrower screens */}
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/90 via-brand-navy/60 to-transparent" aria-hidden="true" />
+        <Container maxWidth="5xl" className="relative">
           <Reveal>
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-green to-brand-blue text-slate-950">
               <Icon className="h-8 w-8" aria-hidden="true" />
             </div>
-            <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
+            <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-brand-green-hi">
               {industry.name}
             </p>
-            <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl">
+            <h1 className="mt-2 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
               {industry.tagline}
             </h1>
-            <p className="mt-6 max-w-3xl text-lg text-slate-700 dark:text-slate-300">{industry.summary}</p>
+            <p className="mt-6 max-w-2xl text-lg text-slate-200">{industry.summary}</p>
             <ul className="mt-8 flex flex-wrap gap-3">
               {industry.heroPoints.map((point) => (
                 <li
                   key={point}
-                  className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-slate-800 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700"
+                  className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white ring-1 ring-inset ring-white/20 backdrop-blur"
                 >
                   {point}
                 </li>
@@ -82,7 +86,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
                   Discuss your use case <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
+              <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 dark:border-white/40 dark:text-white dark:hover:bg-white/10" asChild>
                 <Link href="/services/data-analytics">Our analytics services</Link>
               </Button>
             </div>

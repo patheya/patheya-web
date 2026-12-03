@@ -1,6 +1,7 @@
 'use client'
 
 import { Container } from '@/components/ui/Container'
+import { HeroBackground } from '@/components/ui/HeroBackground'
 
 const PDF_PATH = '/business_portfolio_2026.pdf'
 const PDF_SRC = `${PDF_PATH}#toolbar=0&navpanes=0`
@@ -9,17 +10,18 @@ export default function PortfolioPage() {
   return (
     <main className="min-h-screen bg-white dark:bg-slate-950 transition-colors">
       {/* Hero */}
-      <section className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 py-12 transition-colors">
-        <Container>
+      <section className="relative overflow-hidden bg-brand-navy py-16">
+        <HeroBackground />
+        <Container className="relative">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+              <p className="text-sm font-semibold uppercase tracking-widest text-brand-green-hi">
                 Patheya Technologies
               </p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
+              <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Our Portfolio
               </h1>
-              <p className="mt-3 max-w-xl text-base text-slate-600 dark:text-slate-400">
+              <p className="mt-3 max-w-xl text-base text-slate-200">
                 A comprehensive overview of our services, projects, and capabilities — compiled in our 2026 business portfolio.
               </p>
             </div>

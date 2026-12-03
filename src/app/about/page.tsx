@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { Target, Users, Award, Lightbulb, Shield, TrendingUp } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { HeroBackground } from '@/components/ui/HeroBackground'
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
 import { companyInfo, companyValues, whyChooseUs } from '@/lib/data/company'
@@ -81,61 +82,15 @@ export default function AboutPage() {
     <>
       <BreadcrumbSchema items={breadcrumbs} />
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-400 via-sky-500 to-purple-400 dark:from-slate-800 dark:via-slate-900 dark:to-slate-950 py-20 transition-colors duration-300">
-        {/* Animated Background Orbs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          {/* Orb 1 - Top Left */}
-          <motion.div
-            className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-gradient-to-br from-primary-400/30 to-secondary-400/20 dark:from-blue-500/20 dark:to-purple-500/10 blur-3xl"
-            animate={{
-              y: [0, 30, 0],
-              x: [0, 20, 0],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-
-          {/* Orb 2 - Bottom Right */}
-          <motion.div
-            className="absolute -bottom-20 -right-20 w-96 h-96 rounded-full bg-gradient-to-br from-secondary-400/30 to-primary-400/20 dark:from-purple-500/20 dark:to-blue-500/10 blur-3xl"
-            animate={{
-              y: [0, -30, 0],
-              x: [0, -20, 0],
-              scale: [1, 1.15, 1],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1
-            }}
-          />
-
-          {/* Orb 3 - Center */}
-          <motion.div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-primary-300/20 to-secondary-300/20 dark:from-blue-400/10 dark:to-purple-400/10 blur-3xl"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{
-              duration: 12,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden bg-brand-navy py-20">
+        <HeroBackground poster="/images/hero/about.jpg" loop="about" />
 
         <Container>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative max-w-5xl mx-auto bg-white/10 dark:bg-slate-900/40 backdrop-blur-md border border-white/20 dark:border-slate-400/20 rounded-3xl shadow-2xl shadow-black/10 dark:shadow-black/40 p-8 sm:p-12 md:p-16"
+            className="relative max-w-5xl mx-auto bg-slate-950/45 backdrop-blur-md border border-white/15 rounded-3xl shadow-2xl shadow-black/40 p-8 sm:p-12 md:p-16"
           >
             {/* Title */}
             <div className="text-center mb-8">
@@ -165,7 +120,7 @@ export default function AboutPage() {
               className="space-y-6"
             >
               {/* Divider */}
-              <div className="w-24 h-1 bg-gradient-to-r from-indigo-400 to-indigo-500 mx-auto rounded-full" />
+              <div className="w-24 h-1 bg-gradient-to-r from-brand-green to-brand-blue mx-auto rounded-full" />
 
               {/* Philosophy Title */}
               <h2 className="text-2xl font-bold text-center text-white dark:text-white sm:text-3xl">
@@ -176,11 +131,11 @@ export default function AboutPage() {
               <div className="text-center">
                 <p className="text-xl leading-relaxed text-white/95 dark:text-slate-200">
                   <span className="font-semibold text-white">Pātheya</span>{' '}
-                  <span lang="sa-Deva" className={`${eczar.className} text-3xl align-middle font-medium text-white-300 dark:text-primary-300`}>
+                  <span lang="sa-Deva" className={`${eczar.className} text-3xl align-middle font-medium text-brand-green-hi`}>
                     (पाथेय)
                   </span>
                 </p>
-                <p className="mt-2 text-base text-white/80 dark:text-slate-300 italic">
+                <p className="mt-2 text-base text-slate-300 italic">
                   Sanskrit - supportive provisions made for a journey
                 </p>
               </div>
