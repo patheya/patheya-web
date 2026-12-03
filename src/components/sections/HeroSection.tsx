@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { HeroBackground } from '@/components/ui/HeroBackground'
+import { ShowreelModal } from '@/components/ui/ShowreelModal'
 
 export function HeroSection() {
   return (
@@ -64,12 +65,13 @@ export function HeroSection() {
                 </Link>
               </Button>
             </motion.div>
-            <motion.p
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.6, ease: 'easeOut' }}
-              className="mt-8"
+              className="mt-8 flex flex-wrap items-center justify-center gap-3"
             >
+              <ShowreelModal />
               <Link
                 href="/products"
                 className="group inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white ring-1 ring-inset ring-white/25 backdrop-blur transition-colors hover:bg-white/20"
@@ -78,7 +80,7 @@ export function HeroSection() {
                 See the software we build and run
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
-            </motion.p>
+            </motion.div>
           </div>
         </motion.div>
       </Container>
