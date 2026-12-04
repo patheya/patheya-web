@@ -8,6 +8,7 @@ export const services: Service[] = [
     description: 'Custom web and enterprise solutions built with modern technologies like React, Angular, Java, and Node.js, powered by AI-assisted development.',
     icon: 'Code2',
     slug: 'software-development',
+    highlight: 'Development',
     features: [
       'Custom Web Applications',
       'Enterprise Software Solutions',
@@ -39,6 +40,7 @@ export const services: Service[] = [
     description: 'Native and cross-platform mobile applications using React Native, Flutter, and Ionic frameworks.',
     icon: 'Smartphone',
     slug: 'mobile-app-development',
+    highlight: 'App',
     features: [
       'iOS App Development',
       'Android App Development',
@@ -64,6 +66,7 @@ export const services: Service[] = [
     description: 'Scalable cloud infrastructure and CI/CD automation with AWS, Firebase, and modern DevOps practices.',
     icon: 'Cloud',
     slug: 'cloud-devops',
+    highlight: 'Cloud',
     features: [
       'Cloud Infrastructure Setup',
       'CI/CD Pipeline Development',
@@ -91,6 +94,7 @@ export const services: Service[] = [
     description: 'Strategic technology consulting to help your business leverage digital transformation effectively.',
     icon: 'Briefcase',
     slug: 'business-consultancy',
+    highlight: 'Consultancy',
     features: [
       'Digital Transformation Strategy',
       'Technology Assessment & Planning',
@@ -116,6 +120,7 @@ export const services: Service[] = [
     description: 'Intelligent solutions powered by artificial intelligence and machine learning to transform your business with data-driven insights.',
     icon: 'Brain',
     slug: 'ai-ml-solutions',
+    highlight: 'AI',
     features: [
       'Machine Learning Model Development',
       'Natural Language Processing (NLP)',
@@ -147,6 +152,7 @@ export const services: Service[] = [
     description: 'Turn raw data into decisions: reliable data pipelines, business dashboards, automated reporting and prediction engines built around your KPIs.',
     icon: 'BarChart3',
     slug: 'data-analytics',
+    highlight: 'Analytics',
     features: [
       'Data Engineering & Pipelines (ETL/ELT)',
       'Data Warehouse & Lakehouse Design',

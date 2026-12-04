@@ -37,7 +37,7 @@ const navigation = {
       icon: Linkedin,
     },
     {
-      name: 'Erandwane, Pune, Bharat',
+      name: `${companyInfo.address.locality}, ${companyInfo.address.city}, Bharat`,
       href: companyInfo.address.mapUrl,
       icon: MapPin,
     },

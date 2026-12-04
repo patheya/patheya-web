@@ -14,6 +14,7 @@ import {
   aboutCopy, aiPrecision, contact, deckMeta, decisionOutputs, domains, humanWisdom, serviceBlurbs, serviceOrder,
   storyCopy, values, visionMission, type DeckPhaseId,
 } from '@/lib/data/portfolio-deck'
+import { GradientText } from '@/components/ui/GradientText'
 import { Blue, Eyebrow, Green, SlideBackground, SlideBody, SlideTitle } from './primitives'
 
 const eczar = Eczar({ subsets: ['devanagari', 'latin'], weight: ['500'], display: 'swap' })
@@ -84,7 +85,7 @@ function Story() {
   return (
     <SlideBody>
       <Eyebrow>Our story</Eyebrow>
-      <SlideTitle>Five years of building, in numbers</SlideTitle>
+      <SlideTitle>Five years of building, in <GradientText>numbers</GradientText></SlideTitle>
       <p className="mt-6 max-w-[1000px] text-[26px] leading-snug text-slate-300">{storyCopy}</p>
       <div className="mt-14 grid grid-cols-4 gap-6">
         {stats.map((s) => (
@@ -105,7 +106,7 @@ function VisionMission() {
   return (
     <SlideBody>
       <Eyebrow>Vision &amp; mission</Eyebrow>
-      <SlideTitle>Why we exist</SlideTitle>
+      <SlideTitle>Why we <GradientText>exist</GradientText></SlideTitle>
       <div className="mt-10 grid grid-cols-2 gap-8">
         {[
           { label: 'Vision', text: visionMission.vision, accent: 'from-brand-green to-brand-green-hi' },
@@ -134,7 +135,7 @@ function Values() {
   return (
     <SlideBody>
       <Eyebrow>Our values</Eyebrow>
-      <SlideTitle>What we stand for</SlideTitle>
+      <SlideTitle>What we <GradientText>stand for</GradientText></SlideTitle>
       <p className="mt-5 max-w-[900px] text-[26px] text-slate-300">
         Five values guide every engagement, from the first conversation to the last release.
       </p>
@@ -238,7 +239,7 @@ function Domains() {
   return (
     <SlideBody>
       <Eyebrow>Where we&apos;ve worked</Eyebrow>
-      <SlideTitle>Domains we know</SlideTitle>
+      <SlideTitle>Domains we <GradientText>know</GradientText></SlideTitle>
       <div className="mt-7 grid grid-cols-4 gap-3">
         {domains.map((d) => {
           const Icon = domainIcons[d.name] ?? Globe
@@ -262,7 +263,7 @@ function Customers() {
   return (
     <SlideBody>
       <Eyebrow>Where we&apos;ve worked</Eyebrow>
-      <SlideTitle>Our valued customers</SlideTitle>
+      <SlideTitle>Our valued <GradientText>customers</GradientText></SlideTitle>
       <ul className="mt-12 flex flex-wrap justify-center gap-5">
         {clients.map((c) => (
           <li key={c.id} className="flex h-[112px] w-[208px] items-center justify-center rounded-2xl bg-white px-6 shadow-lg shadow-black/30">
@@ -286,7 +287,7 @@ function Products() {
   return (
     <SlideBody>
       <Eyebrow>What we build</Eyebrow>
-      <SlideTitle>Our products</SlideTitle>
+      <SlideTitle>Our <GradientText>products</GradientText></SlideTitle>
       <div className="mt-10 grid grid-cols-3 gap-6">
         {products.map((p) => (
           <div key={p.slug} className={`${card} flex flex-col overflow-hidden`}>
@@ -319,7 +320,7 @@ function Technology() {
   return (
     <SlideBody>
       <Eyebrow>What we build with</Eyebrow>
-      <SlideTitle>Technology stack</SlideTitle>
+      <SlideTitle>Technology <GradientText>stack</GradientText></SlideTitle>
       <dl className="mt-10 space-y-4">
         {categories.map((cat) => (
           <div key={cat.id} className="grid grid-cols-[220px_1fr] items-center gap-6">

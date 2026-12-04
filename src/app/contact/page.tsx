@@ -1,9 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Linkedin, MapPin, Clock } from 'lucide-react'
+import { Mail, Linkedin, MapPin, Clock, Youtube } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { HeroBackground } from '@/components/ui/HeroBackground'
+import { GradientText } from '@/components/ui/GradientText'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
@@ -25,6 +26,16 @@ const contactMethods = [
     value: 'Patheya Technologies',
     href: companyInfo.linkedin,
     action: 'Visit LinkedIn',
+    external: true,
+  },
+  {
+    icon: Youtube,
+    title: 'YouTube',
+    description: 'Watch our story and product films',
+    value: 'Patheya Technologies',
+    href: companyInfo.youtube,
+    action: 'Visit YouTube',
+    external: true,
   },
   {
     icon: MapPin,
@@ -34,6 +45,7 @@ const contactMethods = [
     detail: `Landmark: ${companyInfo.address.landmark}`,
     href: companyInfo.address.mapUrl,
     action: 'View on Google Maps',
+    external: true,
   },
   {
     icon: Clock,
@@ -87,7 +99,7 @@ export default function ContactPage() {
                 transition={{ duration: 0.6 }}
                 className="text-4xl font-bold tracking-tight text-white dark:text-white sm:text-5xl"
               >
-                Get in Touch
+                Get in <GradientText>Touch</GradientText>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -111,12 +123,13 @@ export default function ContactPage() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="grid gap-8 md:grid-cols-2"
+            className="grid gap-8 md:grid-cols-2 lg:grid-cols-6"
           >
-            {contactMethods.map((method) => {
+            {contactMethods.map((method, i) => {
               const Icon = method.icon
+              const span = i < 3 ? 'lg:col-span-2' : i === contactMethods.length - 1 ? 'md:col-span-2 lg:col-span-3' : 'lg:col-span-3'
               return (
-                <motion.div key={method.title} variants={item}>
+                <motion.div key={method.title} variants={item} className={span}>
                   <Card className="h-full hover:shadow-lg transition-shadow">
                     <CardHeader>
                       <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
@@ -139,8 +152,8 @@ export default function ContactPage() {
                         >
                           <a
                             href={method.href}
-                            target={method.icon === Linkedin || method.icon === MapPin ? '_blank' : undefined}
-                            rel={method.icon === Linkedin || method.icon === MapPin ? 'noopener noreferrer' : undefined}
+                            target={'external' in method && method.external ? '_blank' : undefined}
+                            rel={'external' in method && method.external ? 'noopener noreferrer' : undefined}
                           >
                             {method.action}
                           </a>

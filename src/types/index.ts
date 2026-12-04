@@ -7,6 +7,8 @@ export interface Service {
   features: string[]
   technologies: string[]
   slug: string
+  /** Word(s) of the title shown in the hero gradient */
+  highlight?: string
 }
 
 // Technology types
@@ -187,6 +189,8 @@ export interface Industry {
   name: string
   icon: 'Landmark' | 'HeartPulse'
   tagline: string
+  /** Word(s) of the tagline shown in the hero gradient */
+  highlight?: string
   summary: string
   heroPoints: string[]
   useCases: IndustryUseCase[]
