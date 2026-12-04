@@ -11,7 +11,7 @@ import { CTASection } from '@/components/sections/CTASection'
 
 export const metadata: Metadata = {
   title: 'Patheya (पाथेय) Technologies - Software Development Company in Pune, India',
-  description: 'Leading software development company in Pune specializing in web development, mobile apps, cloud services, AI/ML solutions, and DevOps — and maker of TasKram, EASIE and KitchenConnect. 15+ happy clients, 25+ projects delivered. Build at the speed of innovation.',
+  description: 'Leading software development company in Pune specializing in web development, mobile apps, cloud services, AI/ML solutions, and DevOps — and maker of TasKram, EASIE and KitchenConnect. 25+ happy clients, 25+ projects delivered. Build at the speed of innovation.',
   keywords: [
     'software development company Pune',
     'mobile app development India',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Patheya (पाथेय) Technologies - Build at the Speed of Innovation',
-    description: 'Leading software development company in Pune. Web, mobile, cloud, AI/ML, and DevOps solutions. Trusted by 15+ clients with 25+ successful projects.',
+    description: 'Leading software development company in Pune. Web, mobile, cloud, AI/ML, and DevOps solutions. Trusted by 25+ clients with 25+ successful projects.',
     url: 'https://patheya.tech',
     siteName: 'Patheya Technologies',
     images: [

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'About Patheya Technologies - Our Story, Values & Mission',
-  description: 'Learn about Patheya (पाथेय) - meaning supportive provisions for a journey. A software development company in Pune with 5+ years experience, 15+ clients, and a passionate team committed to innovation, quality, and transparency.',
+  description: 'Learn about Patheya (पाथेय) - meaning supportive provisions for a journey. A software development company in Pune with 5+ years experience, 25+ clients, and a passionate team committed to innovation, quality, and transparency.',
   keywords: [
     'about Patheya Technologies',
     'software company Pune history',

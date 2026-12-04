@@ -180,7 +180,7 @@ export default function AboutPage() {
                 we&apos;re committed to equipping businesses with the tools they need for their digital journey.
               </p>
               <p>
-                With over 5 years of experience, we&apos;ve successfully delivered 25+ projects to 15+ happy clients
+                With over 5 years of experience, we&apos;ve successfully delivered 25+ projects to 25+ happy clients
                 across various industries. Our team of 15 skilled professionals brings expertise in modern web
                 technologies, mobile development, cloud infrastructure, and business consulting.
               </p>
