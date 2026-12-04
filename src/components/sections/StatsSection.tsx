@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Container } from '@/components/ui/Container'
+import { companyStats } from '@/lib/data/company'
 
 const stats = [
-  { label: 'Happy Clients', value: 15, suffix: '+' },
-  { label: 'Projects Completed', value: 25, suffix: '+' },
-  { label: 'Team Members', value: 15, suffix: '' },
-  { label: 'Years Experience', value: 5, suffix: '+' },
+  { label: 'Happy Clients', value: companyStats.clients, suffix: '+' },
+  { label: 'Projects Completed', value: companyStats.projects, suffix: '+' },
+  { label: 'Team Members', value: companyStats.teamMembers, suffix: '+' },
+  { label: 'Years Experience', value: companyStats.yearsExperience, suffix: '+' },
 ]
 
 function CountUpAnimation({ end, suffix = '', duration = 2 }: { end: number; suffix?: string; duration?: number }) {

@@ -53,7 +53,7 @@ export function Footer() {
   }, [])
 
   return (
-    <footer className="bg-slate-900 dark:bg-slate-950 text-slate-300 dark:text-slate-400 transition-colors" aria-labelledby="footer-heading">
+    <footer className="print:hidden bg-slate-900 dark:bg-slate-950 text-slate-300 dark:text-slate-400 transition-colors" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>

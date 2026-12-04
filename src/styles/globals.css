@@ -68,3 +68,58 @@
 *:focus-visible {
   @apply outline-2 outline-offset-2 outline-primary-500;
 }
+
+/* ── /portfolio slide deck: print / Save as PDF ─────────────────────────────
+   Every slide at 1:1 on its own 1280×720 page, dark backgrounds kept,
+   site chrome and deck controls hidden. Header/Footer carry `print:hidden`. */
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  html:has(.deck-wrap),
+  html:has(.deck-wrap) body {
+    background: #02060f !important;
+  }
+  .deck-wrap {
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+  .deck-viewport {
+    display: block !important;
+    overflow: visible !important;
+  }
+  .deck-stage {
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .deck-slide,
+  .deck-slide[hidden] {
+    display: block !important;
+    position: relative !important;
+    width: 1280px;
+    height: 720px;
+    animation: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .deck-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .deck-stage {
+    height: auto !important;
+  }
+  .deck-controls,
+  .deck-live {
+    display: none !important;
+  }
+  .deck-wrap * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

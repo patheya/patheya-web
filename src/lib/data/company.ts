@@ -23,7 +23,7 @@ export const companyInfo = {
 }
 
 export const companyStats = {
-  clients: 15,
+  clients: 25,
   projects: 25,
   teamMembers: 15,
   yearsExperience: 5,

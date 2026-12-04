@@ -2,18 +2,18 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Portfolio | Patheya Technologies',
-  description: 'Explore Patheya Technologies\' 2026 business portfolio — showcasing our software development, mobile app, cloud, and AI/ML projects delivered for clients across India and beyond.',
+  description: 'Patheya Technologies Business Portfolio 2026 — where human wisdom meets AI precision. Data analytics, AI, strategic consulting, products and the domains we have delivered in, as an interactive deck you can also save as PDF.',
   keywords: [
     'Patheya portfolio',
     'software projects Pune',
     'IT consultancy case studies',
-    'mobile app portfolio India',
-    'web development portfolio',
+    'data analytics company Pune',
+    'AI consulting India',
     'business portfolio 2026',
   ],
   openGraph: {
     title: 'Portfolio | Patheya Technologies',
-    description: 'Explore our 2026 business portfolio — software development, mobile, cloud, and AI/ML projects.',
+    description: 'Where human wisdom meets AI precision — our 2026 business portfolio.',
     url: 'https://patheya.tech/portfolio',
     siteName: 'Patheya Technologies',
     images: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Portfolio | Patheya Technologies',
-    description: 'Explore our 2026 business portfolio — software, mobile, cloud, and AI/ML projects.',
+    description: 'Where human wisdom meets AI precision — our 2026 business portfolio.',
     images: ['/images/og-image.png'],
   },
   alternates: {
