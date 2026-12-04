@@ -83,7 +83,7 @@ export default function AboutPage() {
       <BreadcrumbSchema items={breadcrumbs} />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-brand-navy py-20">
-        <HeroBackground poster="/images/hero/about.jpg" loop="about" />
+        <HeroBackground poster="/images/hero/about.jpg" loop="about" fadeDark="slate-900" />
 
         <Container>
           <motion.div

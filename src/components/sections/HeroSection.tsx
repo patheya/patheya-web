@@ -12,7 +12,7 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-brand-navy py-20">
       {/* Living-data background loop (desktop) / still (mobile, reduced motion) */}
-      <HeroBackground poster="/images/hero/home.jpg" loop="home" />
+      <HeroBackground poster="/images/hero/home.jpg" loop="home" fadeDark="slate-800" />
 
       <Container>
         <motion.div

@@ -14,6 +14,9 @@ import { cn } from '@/lib/utils'
  *   It loads after the page's `load` event, fades in once playing, pauses when scrolled out of view,
  *   and has a visible pause control (WCAG 2.2.2).
  * - With neither, renders the static brand gradient (Contact, Portfolio).
+ * - A soft fade at the bottom hands the dark hero over to the next section's colour
+ *   (white in light mode, `fadeDark` in dark mode). Keep the hero's bottom padding ≥ 80px (sm+) / 64px
+ *   so the fade stays below the content.
  *
  * Sources: patheya-video/hero-loops (HyperFrames projects).
  */
@@ -25,9 +28,20 @@ interface HeroBackgroundProps {
   /** Keep the poster as the LCP candidate (default true). */
   priority?: boolean
   className?: string
+  /** Dark-mode background of the section below the hero (light mode always fades to white). */
+  fadeDark?: 'slate-800' | 'slate-900' | 'slate-950'
+  /** Darken the left side for left-aligned copy over a right-weighted still (Industries). */
+  scrimLeft?: boolean
 }
 
-export function HeroBackground({ poster, loop, priority = true, className }: HeroBackgroundProps) {
+// Full class strings so Tailwind can see them.
+const FADE: Record<NonNullable<HeroBackgroundProps['fadeDark']>, string> = {
+  'slate-800': 'dark:via-slate-800/25 dark:to-slate-800',
+  'slate-900': 'dark:via-slate-900/25 dark:to-slate-900',
+  'slate-950': 'dark:via-slate-950/25 dark:to-slate-950',
+}
+
+export function HeroBackground({ poster, loop, priority = true, className, fadeDark = 'slate-950', scrimLeft = false }: HeroBackgroundProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [allowed, setAllowed] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -127,13 +141,20 @@ export function HeroBackground({ poster, loop, priority = true, className }: Her
             <source src={`/videos/hero/${loop}-${size}.mp4`} type="video/mp4" />
           </video>
         )}
+        {scrimLeft && <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/90 via-brand-navy/60 to-transparent" />}
+        <div
+          className={cn(
+            'absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent via-white/25 to-white sm:h-20',
+            FADE[fadeDark],
+          )}
+        />
       </div>
       {showVideo && (
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? 'Play background animation' : 'Pause background animation'}
-          className="absolute bottom-4 right-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-950/50 text-white/80 backdrop-blur transition hover:bg-slate-950/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-hi"
+          className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-950/50 text-white/80 backdrop-blur transition hover:bg-slate-950/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-hi"
         >
           {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
         </button>
