@@ -41,6 +41,7 @@ export function OrganizationSchema() {
     },
     sameAs: [
       'https://www.linkedin.com/company/patheya-technologies',
+      'https://www.youtube.com/channel/UCh_1WkL6bhMm_a65S7AfE-Q',
     ],
     aggregateRating: {
       '@type': 'AggregateRating',

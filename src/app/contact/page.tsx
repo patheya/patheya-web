@@ -71,7 +71,7 @@ export default function ContactPage() {
       <BreadcrumbSchema items={breadcrumbs} />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-brand-navy py-20">
-        <HeroBackground />
+        <HeroBackground poster="/images/hero/about.jpg" loop="about" />
 
         <Container>
           <motion.div

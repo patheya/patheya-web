@@ -3,7 +3,7 @@ import { Eczar } from 'next/font/google'
 import {
   Award, Car, ChefHat, Factory, FlaskConical, GraduationCap, HeartHandshake, HeartPulse, Hotel, Landmark,
   Lightbulb, Linkedin, MapPin, MessageSquare, Phone, Globe, Scale, ShieldCheck, ShoppingCart, Truck, Users,
-  Recycle, type LucideIcon,
+  Recycle, Youtube, type LucideIcon,
 } from 'lucide-react'
 import { companyInfo, companyStats } from '@/lib/data/company'
 import { services, getServiceIcon } from '@/lib/data/services'
@@ -365,7 +365,10 @@ function WorkWithUs() {
             <Globe className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> {contact.sites.join(' · ')}
           </span>
           <a href={companyInfo.linkedin} className={row} target="_blank" rel="noopener noreferrer">
-            <Linkedin className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> Patheya Technologies
+            <Linkedin className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> LinkedIn
+          </a>
+          <a href={companyInfo.youtube} className={row} target="_blank" rel="noopener noreferrer">
+            <Youtube className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> YouTube
           </a>
         </div>
         <p className="mt-5 flex items-center gap-3 text-[20px] text-slate-400">

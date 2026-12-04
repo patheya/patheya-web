@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Linkedin, Mail, MapPin } from 'lucide-react'
+import { Linkedin, Mail, MapPin, Youtube } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { companyInfo } from '@/lib/data/company'
 import { industries } from '@/lib/data/industries'
@@ -86,6 +86,15 @@ export function Footer() {
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-6 w-6" />
+              </a>
+              <a
+                href={companyInfo.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-400 hover:text-white dark:text-slate-500 dark:hover:text-slate-200 transition-colors"
+                aria-label="YouTube"
+              >
+                <Youtube className="h-6 w-6" />
               </a>
               <a
                 href="mailto:connect@patheya.tech"
