@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { Container } from '@/components/ui/Container'
 import { HeroBackground } from '@/components/ui/HeroBackground'
+import { GradientText } from '@/components/ui/GradientText'
 import { CodeScrollPanel } from '@/components/effects/CodeScrollPanel'
 
 export function ServiceHeroSection() {
@@ -55,9 +56,7 @@ export function ServiceHeroSection() {
                   className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
                 >
                   Our{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue-hi to-brand-green-hi">
-                    Services
-                  </span>
+                  <GradientText>Services</GradientText>
                 </motion.h1>
 
                 <motion.p

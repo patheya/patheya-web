@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { HeroBackground } from '@/components/ui/HeroBackground'
+import { Highlight } from '@/components/ui/GradientText'
 import { Reveal } from '@/components/ui/Reveal'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
 import { industries, getIndustryBySlug, getIndustryIcon } from '@/lib/data/industries'
@@ -65,7 +66,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
               {industry.name}
             </p>
             <h1 className="mt-2 max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              {industry.tagline}
+              <Highlight text={industry.tagline} keyword={industry.highlight} />
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-slate-200">{industry.summary}</p>
             <ul className="mt-8 flex flex-wrap gap-3">

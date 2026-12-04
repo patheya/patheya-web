@@ -7,6 +7,7 @@ export const industries: Industry[] = [
     name: 'Financial Services',
     icon: 'Landmark',
     tagline: 'Data-driven decisions for banks, NBFCs, fintechs and insurers',
+    highlight: 'Data-driven decisions',
     summary:
       'Turn transaction, customer and market data into dependable reporting, early risk signals and forecasts your teams can act on, with security and auditability designed in from day one.',
     heroPoints: ['Risk & fraud analytics', 'Regulatory-ready reporting', 'Forecasting & prediction engines'],
@@ -54,6 +55,7 @@ export const industries: Industry[] = [
     name: 'Healthcare',
     icon: 'HeartPulse',
     tagline: 'Operational and clinical insight for hospitals, clinics and health-tech',
+    highlight: 'Operational and clinical insight',
     summary:
       'Bring scattered clinical, operational and billing data together so administrators and clinicians can plan capacity, reduce avoidable delays and understand outcomes, with patient privacy treated as a design requirement.',
     heroPoints: ['Operational dashboards', 'Demand & outcome prediction', 'Privacy-first data handling'],

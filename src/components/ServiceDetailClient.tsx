@@ -6,6 +6,7 @@ import { CheckCircle2, ArrowRight, Code2, Smartphone, Cloud, Briefcase, Brain, B
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { HeroBackground } from '@/components/ui/HeroBackground'
+import { Highlight } from '@/components/ui/GradientText'
 import { Card, CardContent } from '@/components/ui/Card'
 import { ServiceSchema } from '@/components/seo/ServiceSchema'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
@@ -75,7 +76,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
               transition={{ duration: 0.6 }}
               className="text-4xl font-bold tracking-tight text-white sm:text-5xl"
             >
-              {service.title}
+              <Highlight text={service.title} keyword={service.highlight} />
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}

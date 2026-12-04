@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
+import { GradientText } from '@/components/ui/GradientText'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { ProductShowcase } from '@/components/products/ProductShowcase'
@@ -81,7 +82,7 @@ export default function ProductsPage() {
           <div className="mx-auto max-w-3xl text-center motion-safe:animate-slide-up">
             <p className="text-sm font-semibold uppercase tracking-wider text-sky-300">Our Products</p>
             <h1 className="mt-3 text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl md:text-6xl">
-              Software we build, ship and run ourselves
+              Software we build, ship and <GradientText>run ourselves</GradientText>
             </h1>
             <p className="mt-6 text-lg leading-8 text-slate-300">
               Alongside our client work, we design, engineer and operate our own SaaS products — each one solving a

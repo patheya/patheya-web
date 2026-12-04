@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Target, Users, Award, Lightbulb, Shield, TrendingUp } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { HeroBackground } from '@/components/ui/HeroBackground'
+import { GradientText } from '@/components/ui/GradientText'
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
 import { companyInfo, companyValues, whyChooseUs } from '@/lib/data/company'
@@ -100,7 +101,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.6 }}
                 className="text-4xl font-bold tracking-tight text-white dark:text-white sm:text-5xl"
               >
-                About Pātheya Technologies
+                About <GradientText>Pātheya</GradientText> Technologies
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
