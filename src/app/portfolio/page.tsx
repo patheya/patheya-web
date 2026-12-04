@@ -10,7 +10,7 @@ export default function PortfolioPage() {
   return (
     <main className="min-h-screen bg-white dark:bg-slate-950 transition-colors">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-brand-navy py-16">
+      <section className="relative overflow-hidden bg-brand-navy py-16 sm:py-20">
         <HeroBackground />
         <Container className="relative">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">

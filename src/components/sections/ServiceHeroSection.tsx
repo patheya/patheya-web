@@ -7,7 +7,7 @@ import { CodeScrollPanel } from '@/components/effects/CodeScrollPanel'
 
 export function ServiceHeroSection() {
   return (
-    <section className="relative overflow-hidden bg-brand-navy py-5 sm:py-32">
+    <section className="relative overflow-hidden bg-brand-navy py-16 sm:py-32">
       {/* Pipeline-flow background loop (desktop) / still (mobile, reduced motion) */}
       <HeroBackground poster="/images/hero/services.jpg" loop="services" />
 

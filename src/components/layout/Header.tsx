@@ -12,8 +12,7 @@ import { Button } from '@/components/ui/Button'
 import { StatusBadge } from '@/components/products/StatusBadge'
 import { products } from '@/lib/data/products'
 import { cn } from '@/lib/utils'
-// Theme toggle commented out until dark theme is fully ready
-// import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 type NavItem = { name: string; href: string } | { name: string; products: true }
 
@@ -163,8 +162,7 @@ export function Header() {
 
         {/* Desktop CTA */}
         <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:gap-2 lg:items-center">
-          {/* Theme Toggle - Commented out until dark theme is fully ready */}
-          {/* <ThemeToggle /> */}
+          <ThemeToggle />
           <Button asChild>
             <Link href="/contact">Get Started</Link>
           </Button>
@@ -267,11 +265,10 @@ export function Header() {
                 transition={{ delay: navigation.length * 0.1, duration: 0.3 }}
                 className="pt-2 space-y-2"
               >
-                {/* Theme Toggle - Commented out until dark theme is fully ready */}
-                {/* <div className="flex items-center justify-between px-3 py-2">
+                <div className="flex items-center justify-between px-3 py-2">
                   <span className="text-sm font-semibold text-slate-900 dark:text-slate-50">Theme</span>
                   <ThemeToggle />
-                </div> */}
+                </div>
                 <Button asChild className="w-full">
                   <Link href="/contact">Get Started</Link>
                 </Button>

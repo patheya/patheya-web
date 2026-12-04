@@ -55,9 +55,7 @@ export default function IndustryPage({ params }: { params: { slug: string } }) {
       <BreadcrumbSchema items={breadcrumbs} />
 
       <section className="relative overflow-hidden bg-brand-navy py-20 sm:py-28">
-        <HeroBackground poster={`/images/hero/industries/${industry.slug}.jpg`} className="[&_img]:object-right" />
-        {/* scrim: keeps the left-aligned copy readable where the chart slides under it on narrower screens */}
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/90 via-brand-navy/60 to-transparent" aria-hidden="true" />
+        <HeroBackground poster={`/images/hero/industries/${industry.slug}.jpg`} className="[&_img]:object-right" scrimLeft />
         <Container maxWidth="5xl" className="relative">
           <Reveal>
             <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-green to-brand-blue text-slate-950">
