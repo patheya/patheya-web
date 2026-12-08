@@ -3,7 +3,7 @@ import { Eczar } from 'next/font/google'
 import {
   Award, Car, ChefHat, Factory, FlaskConical, GraduationCap, HeartHandshake, HeartPulse, Hotel, Landmark,
   Lightbulb, Linkedin, MapPin, MessageSquare, Phone, Globe, Scale, ShieldCheck, ShoppingCart, Truck, Users,
-  Recycle, Youtube, type LucideIcon,
+  Recycle, ScrollText, Youtube, type LucideIcon,
 } from 'lucide-react'
 import { companyInfo, companyStats } from '@/lib/data/company'
 import { services, getServiceIcon } from '@/lib/data/services'
@@ -232,7 +232,7 @@ function HumanPlusAI() {
 
 /* 8 ─ Domains */
 const domainIcons: Record<string, LucideIcon> = {
-  FinTech: Landmark, 'Health Care': HeartPulse, 'Life Sciences': FlaskConical, 'E-Commerce': ShoppingCart,
+  'Policy & Governance': ScrollText, FinTech: Landmark, 'Health Care': HeartPulse, 'Life Sciences': FlaskConical, 'E-Commerce': ShoppingCart,
   'Cloud Kitchens': ChefHat, EdTech: GraduationCap, Automobile: Car, Legal: Scale, Manufacturing: Factory,
   Transportation: Truck, Hospitality: Hotel, NGO: Recycle, 'Social Networking': Users,
 }

@@ -93,6 +93,8 @@ export interface Client {
   /** Optical size adjustment for artwork with built-in margins or heavy blocks (default 1) */
   scale?: number
   alt?: string
+  /** Short description of the client's business (not shown yet; kept for hover text / case studies) */
+  description?: string
 }
 
 // Product types
