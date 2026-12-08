@@ -2,13 +2,14 @@ import { cn } from '@/lib/utils'
 
 /**
  * The hero keyword style (first used on "Our Services"): logo blue → logo green.
- * One keyword per heading. Prints as solid blue (gradient text renders badly in print).
+ * One keyword per heading. Prints as solid blue (gradient text renders badly in print); inside the
+ * portfolio deck that blue follows the deck theme, so it stays readable on the light PDF.
  */
 export function GradientText({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <span
       className={cn(
-        'bg-gradient-to-r from-brand-blue-hi to-brand-green-hi bg-clip-text text-transparent print:bg-none print:text-brand-blue-hi',
+        'bg-gradient-to-r from-brand-blue-hi to-brand-green-hi bg-clip-text text-transparent print:bg-none print:text-[color:var(--deck-blue,#3cbaff)]',
         className,
       )}
     >

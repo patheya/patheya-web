@@ -27,20 +27,21 @@ export interface DeckSlide {
   render: () => React.ReactNode
 }
 
-const card = 'rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm'
+const card = 'rounded-2xl border border-deck-line bg-deck-card backdrop-blur-sm'
 
 /* 1 ─ Cover */
 function Cover() {
   return (
     <>
-      <div className="absolute inset-0 bg-[#040b1c]/45" aria-hidden="true" />
+      <div className="deck-dark-only absolute inset-0 bg-[#040b1c]/45" aria-hidden="true" />
       <SlideBody className="flex flex-col items-center justify-center pt-0 text-center">
-        <Image src="/images/logo-light.png" alt="Pātheya Technologies" width={780} height={320} loading="eager" className="h-auto w-[260px]" />
-        <h2 className="mt-10 max-w-[900px] text-[68px] font-bold leading-[1.05] tracking-tight text-white">
+        <Image src="/images/logo-light.png" alt="Pātheya Technologies" width={780} height={320} loading="eager" className="deck-dark-only h-auto w-[260px]" />
+        <Image src="/images/logo-dark.png" alt="" width={771} height={323} loading="eager" className="deck-light-only h-auto w-[260px]" />
+        <h2 className="mt-10 max-w-[900px] text-[68px] font-bold leading-[1.05] tracking-tight text-deck-fg">
           Where <Green>human wisdom</Green> meets <Blue>AI precision.</Blue>
         </h2>
-        <p className="mt-6 text-[28px] font-medium text-slate-200">{deckMeta.subline}</p>
-        <p className="mt-10 rounded-full border border-white/15 bg-white/5 px-6 py-2 text-[20px] text-slate-300">
+        <p className="mt-6 text-[28px] font-medium text-deck-strong">{deckMeta.subline}</p>
+        <p className="mt-10 rounded-full border border-deck-line bg-deck-card px-6 py-2 text-[20px] text-deck-soft">
           {deckMeta.title} · {deckMeta.location}
         </p>
       </SlideBody>
@@ -54,20 +55,20 @@ function About() {
     <SlideBody className="grid grid-cols-[1fr_1.15fr] items-center gap-16">
       <div>
         <Eyebrow>About us</Eyebrow>
-        <p lang="sa-Deva" className={`${eczar.className} mt-6 text-[120px] leading-none text-white`}>
+        <p lang="sa-Deva" className={`${eczar.className} mt-6 text-[120px] leading-none text-deck-fg`}>
           पाथेय
         </p>
-        <p className="mt-5 text-[22px] text-slate-400">Pātheya · Sanskrit</p>
-        <p className="mt-3 text-[34px] font-medium italic leading-snug text-brand-green-hi">{aboutCopy.meaning}</p>
+        <p className="mt-5 text-[22px] text-deck-muted">Pātheya · Sanskrit</p>
+        <p className="mt-3 text-[34px] font-medium italic leading-snug text-deck-green">{aboutCopy.meaning}</p>
       </div>
       <div className="space-y-8">
-        <p className="text-[28px] leading-snug text-slate-100">{aboutCopy.intro}</p>
+        <p className="text-[28px] leading-snug text-deck-strong">{aboutCopy.intro}</p>
         <div className={`${card} p-7`}>
-          <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-slate-400">Our philosophy</p>
-          <p className="mt-2 text-[34px] font-bold text-white">
+          <p className="text-[18px] font-semibold uppercase tracking-[0.18em] text-deck-muted">Our philosophy</p>
+          <p className="mt-2 text-[34px] font-bold text-deck-fg">
             Technology for <Blue>Everyone</Blue>
           </p>
-          <p className="mt-3 text-[22px] leading-snug text-slate-300">{aboutCopy.approach}</p>
+          <p className="mt-3 text-[22px] leading-snug text-deck-soft">{aboutCopy.approach}</p>
         </div>
       </div>
     </SlideBody>
@@ -86,14 +87,14 @@ function Story() {
     <SlideBody>
       <Eyebrow>Our story</Eyebrow>
       <SlideTitle>Five years of building, in <GradientText>numbers</GradientText></SlideTitle>
-      <p className="mt-6 max-w-[1000px] text-[26px] leading-snug text-slate-300">{storyCopy}</p>
+      <p className="mt-6 max-w-[1000px] text-[26px] leading-snug text-deck-soft">{storyCopy}</p>
       <div className="mt-14 grid grid-cols-4 gap-6">
         {stats.map((s) => (
           <div key={s.label} className={`${card} px-7 py-8`}>
-            <p className="bg-gradient-to-r from-brand-green-hi to-brand-blue-hi bg-clip-text text-[88px] font-bold leading-none text-transparent print:bg-none print:text-brand-green-hi">
+            <p className="bg-gradient-to-r from-brand-green-hi to-brand-blue-hi bg-clip-text text-[88px] font-bold leading-none text-transparent print:bg-none print:text-deck-green">
               {s.value}+
             </p>
-            <p className="mt-4 text-[24px] font-medium text-slate-200">{s.label}</p>
+            <p className="mt-4 text-[24px] font-medium text-deck-strong">{s.label}</p>
           </div>
         ))}
       </div>
@@ -114,8 +115,8 @@ function VisionMission() {
         ].map((b) => (
           <div key={b.label} className={`${card} relative overflow-hidden p-9`}>
             <span className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${b.accent}`} />
-            <h3 className="text-[34px] font-bold text-white">{b.label}</h3>
-            <p className="mt-5 text-[24px] leading-[1.5] text-slate-200">{b.text}</p>
+            <h3 className="text-[34px] font-bold text-deck-fg">{b.label}</h3>
+            <p className="mt-5 text-[24px] leading-[1.5] text-deck-strong">{b.text}</p>
           </div>
         ))}
       </div>
@@ -136,7 +137,7 @@ function Values() {
     <SlideBody>
       <Eyebrow>Our values</Eyebrow>
       <SlideTitle>What we <GradientText>stand for</GradientText></SlideTitle>
-      <p className="mt-5 max-w-[900px] text-[26px] text-slate-300">
+      <p className="mt-5 max-w-[900px] text-[26px] text-deck-soft">
         Five values guide every engagement, from the first conversation to the last release.
       </p>
       <div className="mt-16 grid grid-cols-5 gap-5">
@@ -145,11 +146,11 @@ function Values() {
           return (
             <div key={v} className={`${card} flex h-[230px] flex-col justify-between p-6`}>
               <span
-                className={`inline-flex h-16 w-16 items-center justify-center rounded-2xl ${i % 2 ? 'bg-brand-blue/20 text-brand-blue-hi' : 'bg-brand-green/15 text-brand-green-hi'}`}
+                className={`inline-flex h-16 w-16 items-center justify-center rounded-2xl ${i % 2 ? 'bg-brand-blue/20 text-deck-blue' : 'bg-brand-green/15 text-deck-green'}`}
               >
                 <Icon className="h-8 w-8" aria-hidden="true" />
               </span>
-              <p className="text-[23px] font-semibold leading-tight text-white">{v}</p>
+              <p className="text-[23px] font-semibold leading-tight text-deck-fg">{v}</p>
             </div>
           )
         })}
@@ -176,9 +177,9 @@ function Solutions() {
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-green to-brand-blue text-slate-950">
                   {Icon && <Icon className="h-6 w-6" aria-hidden="true" />}
                 </span>
-                <h3 className="text-[25px] font-semibold leading-tight text-white">{s.title}</h3>
+                <h3 className="text-[25px] font-semibold leading-tight text-deck-fg">{s.title}</h3>
               </div>
-              <p className="mt-4 text-[20px] leading-snug text-slate-300">{serviceBlurbs[s.slug]}</p>
+              <p className="mt-4 text-[20px] leading-snug text-deck-soft">{serviceBlurbs[s.slug]}</p>
             </div>
           )
         })}
@@ -194,8 +195,8 @@ function HumanPlusAI() {
       <h3 className="text-[30px] font-bold">{title}</h3>
       <ul className="mt-6 space-y-4">
         {items.map((it) => (
-          <li key={it} className="flex items-center gap-3 text-[22px] text-slate-200">
-            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${tone === 'green' ? 'bg-brand-green-hi' : 'bg-brand-blue-hi'}`} />
+          <li key={it} className="flex items-center gap-3 text-[22px] text-deck-strong">
+            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${tone === 'green' ? 'bg-deck-green' : 'bg-deck-blue'}`} />
             {it}
           </li>
         ))}
@@ -210,9 +211,9 @@ function HumanPlusAI() {
       </SlideTitle>
       <div className="mt-12 flex items-stretch gap-5">
         {col(<Green>Human wisdom</Green>, humanWisdom, 'green')}
-        <span className="self-center text-[56px] font-light text-slate-400" aria-hidden="true">+</span>
+        <span className="self-center text-[56px] font-light text-deck-muted" aria-hidden="true">+</span>
         {col(<Blue>AI precision</Blue>, aiPrecision, 'blue')}
-        <span className="self-center text-[56px] font-light text-slate-400" aria-hidden="true">=</span>
+        <span className="self-center text-[56px] font-light text-deck-muted" aria-hidden="true">=</span>
         <div className="flex-1 rounded-2xl bg-gradient-to-br from-brand-green/90 to-brand-blue p-8 text-slate-950">
           <h3 className="text-[30px] font-bold">Decisions</h3>
           <ul className="mt-6 space-y-4">
@@ -245,10 +246,10 @@ function Domains() {
           const Icon = domainIcons[d.name] ?? Globe
           return (
             <div key={d.name} className={`${card} flex items-start gap-3 px-4 py-3.5`}>
-              <Icon className="mt-0.5 h-7 w-7 shrink-0 text-brand-green-hi" aria-hidden="true" />
+              <Icon className="mt-0.5 h-7 w-7 shrink-0 text-deck-green" aria-hidden="true" />
               <div>
-                <p className="whitespace-nowrap text-[21px] font-semibold leading-tight text-white">{d.name}</p>
-                <p className="mt-1 text-[17px] leading-snug text-slate-400">{d.description}</p>
+                <p className="whitespace-nowrap text-[21px] font-semibold leading-tight text-deck-fg">{d.name}</p>
+                <p className="mt-1 text-[17px] leading-snug text-deck-muted">{d.description}</p>
               </div>
             </div>
           )
@@ -266,7 +267,7 @@ function Customers() {
       <SlideTitle>Our valued <GradientText>customers</GradientText></SlideTitle>
       <ul className="mt-12 flex flex-wrap justify-center gap-5">
         {clients.map((c) => (
-          <li key={c.id} className="flex h-[112px] w-[208px] items-center justify-center rounded-2xl bg-white px-6 shadow-lg shadow-black/30">
+          <li key={c.id} className="flex h-[112px] w-[208px] items-center justify-center rounded-2xl bg-white px-6 shadow-lg shadow-black/30 ring-1 ring-inset ring-deck-line">
             <Image
               src={c.logo}
               alt={c.alt ?? c.name}
@@ -296,16 +297,16 @@ function Products() {
             </div>
             <div className="flex flex-1 flex-col p-7">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <h3 className="text-[28px] font-bold text-white">{p.name}</h3>
+                <h3 className="text-[28px] font-bold text-deck-fg">{p.name}</h3>
                 <span
-                  className={`whitespace-nowrap rounded-full px-3 py-1 text-[16px] font-semibold ${p.status === 'live' ? 'bg-brand-green/15 text-brand-green-hi' : 'bg-white/10 text-slate-300'}`}
+                  className={`whitespace-nowrap rounded-full px-3 py-1 text-[16px] font-semibold ${p.status === 'live' ? 'bg-brand-green/15 text-deck-green' : 'bg-deck-line text-deck-soft'}`}
                 >
                   {productStatusLabel[p.status]}
                 </span>
               </div>
-              <p className="mt-3 text-[21px] leading-snug text-slate-300">{p.oneLiner}</p>
+              <p className="mt-3 text-[21px] leading-snug text-deck-soft">{p.oneLiner}</p>
               {p.url && (
-                <p className="mt-auto pt-5 text-[19px] font-medium text-brand-blue-hi">{p.url.replace(/^https?:\/\/(www\.)?/, '')}</p>
+                <p className="mt-auto pt-5 text-[19px] font-medium text-deck-blue">{p.url.replace(/^https?:\/\/(www\.)?/, '')}</p>
               )}
             </div>
           </div>
@@ -324,14 +325,14 @@ function Technology() {
       <dl className="mt-10 space-y-4">
         {categories.map((cat) => (
           <div key={cat.id} className="grid grid-cols-[220px_1fr] items-center gap-6">
-            <dt className={`text-[22px] font-semibold ${cat.id === 'ai-tools' ? 'text-brand-blue-hi' : 'text-slate-200'}`}>{cat.label}</dt>
+            <dt className={`text-[22px] font-semibold ${cat.id === 'ai-tools' ? 'text-deck-blue' : 'text-deck-strong'}`}>{cat.label}</dt>
             <dd className="flex flex-wrap gap-2.5">
               {technologies
                 .filter((t) => t.category === cat.id)
                 .map((t) => (
                   <span
                     key={t.name}
-                    className={`rounded-lg border px-3.5 py-1.5 text-[19px] ${cat.id === 'ai-tools' ? 'border-brand-blue/40 bg-brand-blue/10 text-white' : 'border-white/10 bg-white/[0.05] text-slate-200'}`}
+                    className={`rounded-lg border px-3.5 py-1.5 text-[19px] ${cat.id === 'ai-tools' ? 'border-brand-blue/40 bg-brand-blue/10 text-deck-fg' : 'border-deck-line bg-deck-card text-deck-strong'}`}
                   >
                     {t.name}
                   </span>
@@ -346,33 +347,34 @@ function Technology() {
 
 /* 12 ─ Work with us */
 function WorkWithUs() {
-  const row = 'flex items-center gap-3 text-[24px] text-slate-200'
+  const row = 'flex items-center gap-3 text-[24px] text-deck-strong'
   return (
     <>
-      <div className="absolute inset-0 bg-[#040b1c]/40" aria-hidden="true" />
+      <div className="deck-dark-only absolute inset-0 bg-[#040b1c]/40" aria-hidden="true" />
       <SlideBody className="flex flex-col items-center justify-center pt-0 text-center">
-        <Image src="/images/logo-light.png" alt="Pātheya Technologies" width={780} height={320} loading="eager" className="h-auto w-[220px]" />
-        <h2 className="mt-8 text-[60px] font-bold leading-tight tracking-tight text-white">
+        <Image src="/images/logo-light.png" alt="Pātheya Technologies" width={780} height={320} loading="eager" className="deck-dark-only h-auto w-[220px]" />
+        <Image src="/images/logo-dark.png" alt="" width={771} height={323} loading="eager" className="deck-light-only h-auto w-[220px]" />
+        <h2 className="mt-8 text-[60px] font-bold leading-tight tracking-tight text-deck-fg">
           Let&apos;s turn your <Green>data</Green> into <Blue>decisions.</Blue>
         </h2>
-        <a href={`mailto:${companyInfo.email}`} className="mt-8 text-[36px] font-semibold text-brand-blue-hi underline-offset-8 hover:underline">
+        <a href={`mailto:${companyInfo.email}`} className="mt-8 text-[36px] font-semibold text-deck-blue underline-offset-8 hover:underline">
           {companyInfo.email}
         </a>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
           <a href={contact.phoneHref} className={row}>
-            <Phone className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> {contact.phone}
+            <Phone className="h-6 w-6 text-deck-green" aria-hidden="true" /> {contact.phone}
           </a>
           <span className={row}>
-            <Globe className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> {contact.sites.join(' · ')}
+            <Globe className="h-6 w-6 text-deck-green" aria-hidden="true" /> {contact.sites.join(' · ')}
           </span>
           <a href={companyInfo.linkedin} className={row} target="_blank" rel="noopener noreferrer">
-            <Linkedin className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> LinkedIn
+            <Linkedin className="h-6 w-6 text-deck-green" aria-hidden="true" /> LinkedIn
           </a>
           <a href={companyInfo.youtube} className={row} target="_blank" rel="noopener noreferrer">
-            <Youtube className="h-6 w-6 text-brand-green-hi" aria-hidden="true" /> YouTube
+            <Youtube className="h-6 w-6 text-deck-green" aria-hidden="true" /> YouTube
           </a>
         </div>
-        <p className="mt-5 flex items-center gap-3 text-[20px] text-slate-400">
+        <p className="mt-5 flex items-center gap-3 text-[20px] text-deck-muted">
           <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />
           {companyInfo.address.locality}, {companyInfo.address.city}, Bharat (India)
         </p>

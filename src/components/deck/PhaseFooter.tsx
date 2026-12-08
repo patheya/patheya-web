@@ -20,10 +20,10 @@ export function PhaseFooter({ index, slidePhases, onJump }: PhaseFooterProps) {
   const currentPhaseIndex = deckPhases.findIndex((p) => p.id === current)
 
   return (
-    <footer className="absolute inset-x-0 bottom-0 flex h-16 items-center gap-8 border-t border-white/10 bg-[#030814]/70 px-12">
+    <footer className="absolute inset-x-0 bottom-0 flex h-16 items-center gap-8 border-t border-deck-line bg-deck-footer px-12">
       <div className="flex shrink-0 items-center gap-3">
         <Image src="/images/icon-dark.png" alt="" width={28} height={28} loading="eager" className="h-7 w-7" />
-        <span className="text-[15px] font-medium text-slate-300">{deckMeta.title}</span>
+        <span className="text-[15px] font-medium text-deck-soft">{deckMeta.title}</span>
       </div>
 
       <ol className="flex flex-1 items-center gap-3" aria-label="Sections">
@@ -47,12 +47,12 @@ export function PhaseFooter({ index, slidePhases, onJump }: PhaseFooterProps) {
                 <span
                   className={cn(
                     'block truncate text-[15px] font-semibold transition-colors',
-                    active ? 'text-white' : done ? 'text-slate-300' : 'text-slate-500 group-hover:text-slate-300',
+                    active ? 'text-deck-fg' : done ? 'text-deck-soft' : 'text-deck-dim group-hover:text-deck-soft',
                   )}
                 >
                   {phase.label}
                 </span>
-                <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-white/10">
+                <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-deck-line">
                   <span
                     className="block h-full rounded-full bg-gradient-to-r from-brand-green to-brand-blue transition-[width] duration-500 motion-reduce:transition-none"
                     style={{ width: `${fill * 100}%` }}
@@ -64,9 +64,9 @@ export function PhaseFooter({ index, slidePhases, onJump }: PhaseFooterProps) {
         })}
       </ol>
 
-      <span className="shrink-0 text-[15px] font-semibold tabular-nums text-slate-300">
+      <span className="shrink-0 text-[15px] font-semibold tabular-nums text-deck-soft">
         {String(index + 1).padStart(2, '0')}
-        <span className="text-slate-500"> / {String(total).padStart(2, '0')}</span>
+        <span className="text-deck-dim"> / {String(total).padStart(2, '0')}</span>
       </span>
     </footer>
   )

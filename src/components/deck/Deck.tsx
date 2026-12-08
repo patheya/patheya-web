@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Maximize, Minimize, Printer } from 'lucide-react'
+import { ChevronLeft, ChevronRight, FileDown, Maximize, Minimize, Printer } from 'lucide-react'
 import { deckMeta, deckPhases } from '@/lib/data/portfolio-deck'
 import { deckSlides, SlideBackground } from './slides'
 import { PhaseFooter } from './PhaseFooter'
@@ -15,7 +15,9 @@ const BAR = 64 // control bar under the stage
  * The /portfolio slide deck: a fixed 1280×720 stage scaled to fit the space below the site header.
  * Keyboard: → / PageDown / Space / Enter next · ← / PageUp previous · Home / End · 1–5 jump to a
  * section · F full screen. Touch: swipe. The URL hash (#3) opens a specific slide.
- * Print (Download PDF) lays out every slide at 1:1, one per 1280×720 page — see globals.css.
+ * Print lays out every slide at 1:1, one per 1280×720 page — see globals.css. "Download PDF" keeps
+ * the dark look; "Print-friendly PDF" sets data-print-theme="light" for that one print (white pages,
+ * ink-light), and it is removed again after printing.
  */
 export function Deck() {
   const wrapRef = useRef<HTMLElement>(null)
@@ -139,15 +141,17 @@ export function Deck() {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - s.y)) go(index + (dx < 0 ? 1 : -1))
   }
 
-  // Name the saved PDF after the deck.
+  // Name the saved PDF after the deck, and drop the light print theme once printing is done.
   useEffect(() => {
     let previous = ''
     const before = () => {
       previous = document.title
-      document.title = `Patheya Technologies – ${deckMeta.title}`
+      const light = wrapRef.current?.dataset.printTheme === 'light'
+      document.title = `Patheya Technologies – ${deckMeta.title}${light ? ' (print-friendly)' : ''}`
     }
     const after = () => {
       if (previous) document.title = previous
+      if (wrapRef.current) delete wrapRef.current.dataset.printTheme
     }
     window.addEventListener('beforeprint', before)
     window.addEventListener('afterprint', after)
@@ -155,6 +159,14 @@ export function Deck() {
       window.removeEventListener('beforeprint', before)
       window.removeEventListener('afterprint', after)
     }
+  }, [])
+
+  const printDeck = useCallback((theme: 'dark' | 'light') => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    if (theme === 'light') wrap.dataset.printTheme = 'light'
+    else delete wrap.dataset.printTheme
+    window.print()
   }, [])
 
   const current = deckSlides[index]
@@ -194,10 +206,10 @@ export function Deck() {
       </div>
 
       <div className="deck-controls flex h-16 shrink-0 items-center justify-between gap-3 px-4 sm:px-6">
-        <p className="hidden text-sm text-slate-400 md:block">
+        <p className="hidden text-sm text-slate-400 xl:block">
           {portrait ? 'Rotate your phone for a larger view' : '← → to move · 1–5 jump to a section · F full screen'}
         </p>
-        <div className="flex items-center gap-2 md:absolute md:left-1/2 md:-translate-x-1/2">
+        <div className="flex items-center gap-2 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
           <button type="button" className={btn} onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide">
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -212,10 +224,20 @@ export function Deck() {
           <button type="button" className={btn} onClick={toggleFullscreen} aria-label={fullscreen ? 'Exit full screen' : 'Full screen'}>
             {fullscreen ? <Minimize className="h-4 w-4" aria-hidden="true" /> : <Maximize className="h-4 w-4" aria-hidden="true" />}
           </button>
-          <button type="button" className={cn(btn, 'px-4')} onClick={() => window.print()}>
-            <Printer className="h-4 w-4" aria-hidden="true" />
+          <button type="button" className={cn(btn, 'px-4')} onClick={() => printDeck('dark')}>
+            <FileDown className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Download PDF</span>
             <span className="sm:hidden">PDF</span>
+          </button>
+          <button
+            type="button"
+            className={cn(btn, 'px-4')}
+            onClick={() => printDeck('light')}
+            title="White pages, uses far less ink when printed on paper"
+          >
+            <Printer className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Print-friendly PDF</span>
+            <span className="sm:hidden">Light PDF</span>
           </button>
         </div>
       </div>
