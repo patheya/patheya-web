@@ -58,6 +58,20 @@ const config: Config = {
           'green-hi': '#C9F59F',
           navy: '#040B1C',
         },
+        // Portfolio deck: dark on screen, switched to a light set for the print-friendly PDF.
+        // Values live on .deck-wrap in globals.css.
+        deck: {
+          fg: 'var(--deck-fg)',
+          strong: 'var(--deck-strong)',
+          soft: 'var(--deck-soft)',
+          muted: 'var(--deck-muted)',
+          dim: 'var(--deck-dim)',
+          green: 'var(--deck-green)',
+          blue: 'var(--deck-blue)',
+          card: 'var(--deck-card)',
+          line: 'var(--deck-line)',
+          footer: 'var(--deck-footer)',
+        },
         // Per-product theme, set via CSS variables by productThemeStyle()
         product: {
           DEFAULT: 'rgb(var(--product-brand) / <alpha-value>)',

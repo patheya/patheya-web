@@ -21,6 +21,20 @@ import { Client } from '@/types'
 
 export const clients: Client[] = [
   {
+    // First on purpose: shown in the top row on Home and in the portfolio deck.
+    // Site is still being built; keep the link anyway.
+    id: 'client-neetisutra',
+    name: 'Neetisutra',
+    url: 'https://www.neetisutra.in/',
+    logo: '/images/clients/neetisutra.png',
+    width: 640,
+    height: 177,
+    scale: 1.25,
+    alt: 'Neetisutra logo',
+    description:
+      'At Neetisutra, we reimagine Policy and Governance research in Bharat. Our proprietary tool makes policy research faster, simpler, and more precise. No consulting blabber. Just honest insight.',
+  },
+  {
     id: 'client-1',
     name: 'FTB Colab',
     url: 'https://ftbcolab.com/',

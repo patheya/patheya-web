@@ -123,3 +123,50 @@
     print-color-adjust: exact;
   }
 }
+
+/* ── Portfolio deck colours ─────────────────────────────────────────────────
+   Dark on screen and in the regular PDF. "Print-friendly PDF" sets
+   data-print-theme="light" on .deck-wrap just before printing: white pages,
+   navy text, a darker logo green/blue that stays readable on white. */
+.deck-wrap {
+  --deck-fg: #ffffff;
+  --deck-strong: #e2e8f0;
+  --deck-soft: #cbd5e1;
+  --deck-muted: #94a3b8;
+  --deck-dim: #64748b;
+  --deck-green: #c9f59f;
+  --deck-blue: #3cbaff;
+  --deck-card: rgba(255, 255, 255, 0.04);
+  --deck-line: rgba(255, 255, 255, 0.1);
+  --deck-footer: rgba(3, 8, 20, 0.7);
+}
+.deck-light-only {
+  display: none;
+}
+@media print {
+  .deck-wrap[data-print-theme='light'] {
+    --deck-fg: #0b1a33;
+    --deck-strong: #1e293b;
+    --deck-soft: #334155;
+    --deck-muted: #475569;
+    --deck-dim: #64748b;
+    --deck-green: #3d7a1e;
+    --deck-blue: #006fae;
+    --deck-card: #f8fafc;
+    --deck-line: #e2e8f0;
+    --deck-footer: #f8fafc;
+  }
+  html:has(.deck-wrap[data-print-theme='light']),
+  html:has(.deck-wrap[data-print-theme='light']) body {
+    background: #ffffff !important;
+  }
+  .deck-wrap[data-print-theme='light'] .deck-dark-only {
+    display: none !important;
+  }
+  .deck-wrap[data-print-theme='light'] .deck-light-only {
+    display: block !important;
+  }
+  .deck-wrap[data-print-theme='light'] .deck-slide [class*='shadow'] {
+    box-shadow: none !important;
+  }
+}

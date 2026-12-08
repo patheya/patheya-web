@@ -68,6 +68,7 @@ export const aiPrecision = ['Forecasting & prediction', 'Reliable data pipelines
 export const decisionOutputs = ['Web data-visualisation platforms', 'Interactive reports', 'Decision dashboards']
 
 export const domains: { name: string; description: string }[] = [
+  { name: 'Policy & Governance', description: 'Faster, more precise policy research' },
   { name: 'FinTech', description: 'Asset forecasting & portfolio reporting' },
   { name: 'Health Care', description: 'Data and analytics for care providers' },
   { name: 'Life Sciences', description: 'Platforms for life-science foundations' },
